@@ -1,8 +1,14 @@
 # ScreenAtlas
 
-Maps a SwiftUI app's screens from its source, walks to each one in a simulator, and
-draws the result, with each arrow starting on the actual button or row that opens the
-next screen.
+[![Tests](https://github.com/rio-sanjuan/screen-atlas/actions/workflows/tests.yml/badge.svg)](https://github.com/rio-sanjuan/screen-atlas/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Every screen of a SwiftUI app on one map, photographed in the simulator, with arrows
+from the buttons that open them.**
+
+ScreenAtlas reads a SwiftUI app's source to find its screens and how they connect, walks
+to each one in the iOS Simulator, and draws the result, with each arrow starting on the
+actual button or row that opens the next screen.
 
 ![The screens of a demo app as a chart, with arrows running from each button to the screen it opens](docs/trailhead-chart.png)
 
@@ -35,10 +41,25 @@ swift run screenatlas run examples/Trailhead/atlas.json
 open examples/Trailhead/out/map.html
 ```
 
-[`docs/trailhead-map.html`](docs/trailhead-map.html) is that map, already built. Download
-it and open it in a browser.
+[Open that map in your browser](https://rio-sanjuan.github.io/screen-atlas/trailhead-map.html),
+already built ([`docs/trailhead-map.html`](docs/trailhead-map.html) in the repo).
 
 ![The interactive map: a sidebar listing every screen, the map, and an inspector for the selected screen](docs/trailhead-map.png)
+
+## How it works
+
+1. **Scan.** It parses the app's Swift files with
+   [SwiftSyntax](https://github.com/swiftlang/swift-syntax), without building them, and
+   finds the views that are screens and the `NavigationLink`s, `navigationDestination`s,
+   sheets, covers, popovers and tabs that lead from one to another. From that graph it
+   works out a route of taps to each screen.
+2. **Capture.** It builds the app into a cache of its own, boots a simulator of its own,
+   and runs one generic UI test, in [`Driver/`](Driver), that launches the app afresh for
+   each screen, follows the route by accessibility label and takes a screenshot. It also
+   notes where on the screen each link's element sits.
+3. **Render.** It lays the screens out as a layered graph, top down, and draws the chart
+   with Core Graphics and the map as one self-contained HTML page, starting each arrow on
+   the element it noted.
 
 ## Use
 
@@ -154,9 +175,36 @@ a debug hook that seeds it. Those carry over to the screens routed through that 
 
 ## Requirements
 
-macOS with Xcode, an iOS simulator runtime, and [`xcodegen`](https://github.com/yonaskolb/XcodeGen).
+- macOS 14 or later, and Xcode with Swift 6 tools (Xcode 16 or later), as the package
+  declares.
+- An iOS 18 or later simulator runtime: the driver and the demo app target iOS 18, and a
+  capture uses the newest runtime installed.
+- [`xcodegen`](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`), which
+  generates the driver's project, and an app's if it has a `project.yml` and no project.
+
+So far it has been run end to end with Xcode 27 on macOS 27, and its tests pass on
+GitHub's macOS 26 runner. Earlier versions within those floors haven't been tried; an
+issue saying how it went either way helps.
+
 iOS only so far: both targets of the driver are iOS, and the scan would need nothing new
 for macOS, but the capture would.
+
+## Compared with
+
+- **UIKit storyboards** show screens and segues on a canvas. Xcode has no such view for
+  SwiftUI; ScreenAtlas draws one from the code.
+- **Xcode Previews** render one view at a time, in isolation. ScreenAtlas reaches each
+  screen by navigating the running app.
+- **Snapshot tests**, such as
+  [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing), and
+  **fastlane snapshot** take the screenshots you script, to catch regressions or for the
+  App Store. ScreenAtlas works out the routes itself and draws how the screens connect;
+  it doesn't compare images.
+- **UI-test tools**, such as XCUITest and Maestro, walk the flows you write, to test
+  them. ScreenAtlas drives XCUITest underneath, but it is for looking at an app, not
+  asserting things about it.
+- **Flows drawn by hand**, in Figma or FigJam, drift from the app. ScreenAtlas redraws
+  from the source and real screenshots on every run.
 
 ## Tests
 
@@ -167,6 +215,11 @@ swift test
 These also run when a release is published, and can be started by hand from the Actions
 tab. The demo app's source is one of the fixtures, so a change that would redraw its map
 shows up as a failing test.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports with the `scan` output and a small
+SwiftUI snippet are the most useful kind.
 
 ## License
 

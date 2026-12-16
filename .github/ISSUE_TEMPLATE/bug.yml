@@ -1,0 +1,37 @@
+name: Bug or missed navigation
+description: The scan missed a screen or a link, a route tapped the wrong thing, or a command failed.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ScreenAtlas reads source without a compiler, so navigation it doesn't know yet shows up as gaps. A small example of the pattern is the most useful thing you can give.
+
+        Please don't post a private app's code or screenshots: a made-up snippet with the same navigation is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: scan
+    attributes:
+      label: What scan printed
+      description: The lines from `swift run screenatlas scan path/to/atlas.json` for the screens involved.
+      render: text
+  - type: textarea
+    id: snippet
+    attributes:
+      label: SwiftUI that shows it
+      description: The smallest piece of SwiftUI with the navigation that was missed or misread.
+      render: swift
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: ScreenAtlas version or commit, Xcode, macOS, and the simulator's iOS.
+      placeholder: 0.1.0 · Xcode 27.0 · macOS 27.0 · iOS 27.0
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+name: Idea
+description: A navigation pattern to follow, something to draw, or a change to how it runs.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you'd like it to do, and what you'd use it for.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: SwiftUI it should understand, or a sketch of what it should draw. Optional.

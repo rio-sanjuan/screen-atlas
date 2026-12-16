@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenAtlas: every screen of a SwiftUI app on one map</title>
+<meta name="description" content="ScreenAtlas maps a SwiftUI app's screens and navigation from its source, screenshots each one in the iOS Simulator, and draws a chart and an interactive map. Open source, MIT.">
+<link rel="canonical" href="https://rio-sanjuan.github.io/screen-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScreenAtlas">
+<meta property="og:description" content="Every screen of a SwiftUI app on one map, photographed in the simulator, with arrows from the buttons that open them.">
+<meta property="og:url" content="https://rio-sanjuan.github.io/screen-atlas/">
+<meta property="og:image" content="https://rio-sanjuan.github.io/screen-atlas/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  color-scheme: light dark;
+  --canvas: #f2f2f7; --surface: #ffffff; --label: #000000; --secondary: rgba(60, 60, 67, .7);
+  --separator: rgba(60, 60, 67, .18); --tint: #007aff; --on-tint: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #000000; --surface: #1c1c1e; --label: #ffffff; --secondary: rgba(235, 235, 245, .7);
+    --separator: rgba(84, 84, 88, .6); --tint: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--canvas); color: var(--label);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
+h1 { font-size: 56px; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 16px; }
+.pitch { font-size: 24px; line-height: 1.35; color: var(--secondary); max-width: 34em; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+.button {
+  display: inline-block; padding: 11px 20px; border-radius: 12px; font-weight: 600; text-decoration: none;
+  background: var(--surface); color: var(--tint); border: 1px solid var(--separator);
+}
+.button.primary { background: var(--tint); color: var(--on-tint); border-color: transparent; }
+figure { margin: 0 0 48px; }
+figure img {
+  display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--separator);
+  background: #f2f2f7;
+}
+figcaption { font-size: 14px; color: var(--secondary); margin-top: 10px; }
+h2 { font-size: 22px; margin: 0 0 12px; }
+ol { padding-left: 1.2em; margin: 0 0 40px; }
+li { margin-bottom: 8px; }
+pre {
+  background: var(--surface); border: 1px solid var(--separator); border-radius: 12px;
+  padding: 16px 18px; overflow-x: auto; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 40px;
+}
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
+a { color: var(--tint); }
+footer { font-size: 14px; color: var(--secondary); border-top: 1px solid var(--separator); padding-top: 20px; }
+@media (max-width: 600px) {
+  main { padding-top: 40px; }
+  h1 { font-size: 40px; }
+  .pitch { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>ScreenAtlas</h1>
+  <p class="pitch">Every screen of a SwiftUI app on one map, photographed in the simulator, with arrows from the buttons that open them.</p>
+
+  <div class="actions">
+    <a class="button primary" href="trailhead-map.html">Open the demo map</a>
+    <a class="button" href="https://github.com/rio-sanjuan/screen-atlas">View on GitHub</a>
+  </div>
+
+  <figure>
+    <a href="trailhead-map.html"><img src="trailhead-chart.png" width="2267" height="2400"
+      alt="The 16 screens of a demo hiking app as a chart, with arrows running from each button to the screen it opens"></a>
+    <figcaption>Trailhead, a small made-up app in the repository, as ScreenAtlas draws it. The map is the same picture to pan and zoom, in one file that uses no network.</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Scan.</strong> It reads the app's Swift source with SwiftSyntax, without building it, and finds the screens and the navigation links, sheets, covers and tabs between them.</li>
+    <li><strong>Capture.</strong> It builds the app, boots a simulator of its own, and walks to each screen with one generic UI test, taking a screenshot of each. The app needs no changes.</li>
+    <li><strong>Render.</strong> It draws a chart as PNG and PDF, and an interactive map as a single HTML page.</li>
+  </ol>
+
+  <h2>Try it</h2>
+<pre><code>git clone https://github.com/rio-sanjuan/screen-atlas.git
+cd screen-atlas
+brew install xcodegen
+swift run screenatlas run examples/Trailhead/atlas.json
+open examples/Trailhead/out/map.html</code></pre>
+
+  <footer>
+    Experimental, macOS with Xcode, iOS apps only so far. MIT licensed.
+    <a href="https://github.com/rio-sanjuan/screen-atlas#readme">Read the README</a>.
+  </footer>
+</main>
+</body>
+</html>
