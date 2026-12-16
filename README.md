@@ -41,7 +41,7 @@ swift run screenatlas run examples/Trailhead/atlas.json
 open examples/Trailhead/out/map.html
 ```
 
-[Open that map in your browser](https://rio-sanjuan.github.io/screen-atlas/trailhead-map.html),
+[Open that map in your browser](https://rio-sanjuan.dev/projects/screen-atlas/map/),
 already built ([`docs/trailhead-map.html`](docs/trailhead-map.html) in the repo).
 
 ![The interactive map: a sidebar listing every screen, the map, and an inspector for the selected screen](docs/trailhead-map.png)
